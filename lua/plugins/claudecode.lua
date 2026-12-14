@@ -1,5 +1,6 @@
 return {
     "coder/claudecode.nvim",
+    cond = false, -- Keep installed, without starting the IDE server.
     dependencies = {
         {
             "folke/snacks.nvim",
@@ -174,9 +175,5 @@ return {
 
         vim.keymap.set("n", "<S-C-u>", function() scroll_claude("up") end, { desc = "Scroll Claude up" })
         vim.keymap.set("n", "<S-C-d>", function() scroll_claude("down") end, { desc = "Scroll Claude down" })
-
-        -- Remap increment/decrement since we use <C-a> and <C-x> for Claude
-        vim.keymap.set("n", "+", "<C-a>", { desc = "Increment under cursor", noremap = true })
-        vim.keymap.set("n", "-", "<C-x>", { desc = "Decrement under cursor", noremap = true })
     end,
 }

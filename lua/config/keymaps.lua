@@ -26,7 +26,11 @@ map('n', '<leader>lc', 'guu')
 -- <leader>gg is declared by the lazygit.nvim spec, which also lazy-loads it.
 map('n', '<leader>cp', ':let @*=expand("%:p")<CR>')
 
--- Window navigation (left/right between file tree, editor, and Claude terminal)
+-- Number editing, independent of AI plugins.
+map('n', '+', '<C-a>', { desc = 'Increment under cursor' })
+map('n', '-', '<C-x>', { desc = 'Decrement under cursor' })
+
+-- Window navigation (left/right between file tree, editor, and terminal)
 map('n', '<C-k>', '<C-w>h')
 map('n', '<C-l>', '<C-w>l')
 vim.api.nvim_set_keymap('t', '<C-k>', [[<C-\><C-n><C-w>h]], { noremap = true, silent = true })

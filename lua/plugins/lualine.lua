@@ -18,8 +18,8 @@ return {
                         end
                     end,
                     cond = function()
-                        local ok, claude = pcall(require, "claudecode")
-                        return ok and claude.state and claude.state.initialized
+                        local claude = package.loaded["claudecode"]
+                        return claude and claude.state and claude.state.initialized
                     end,
                 },
             },
