@@ -25,13 +25,8 @@ return {
                 lua = { "stylua" },
                 fish = { "fish_indent" },
                 sh = { "shfmt" },
-                javascript = { "biome-check" },
-                typescript = { "biome-check" },
-                typescriptreact = { "biome-check" },
-                javascriptreact = { "biome-check" },
                 rust = { "rustfmt" },
                 haskell = { "ormolu" },
-                go = { "gofmt", "goimports" },
             },
             format_on_save = {
                 timeout_ms = 500,

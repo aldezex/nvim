@@ -23,7 +23,6 @@ return {
             "luap",
             "tsx",
             "rust",
-            "go",
             "haskell",
         },
         -- nvim-treesitter v1.x: highlight and indent are enabled via native APIs in config()

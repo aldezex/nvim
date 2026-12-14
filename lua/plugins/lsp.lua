@@ -52,74 +52,8 @@ return {
             }
         })
 
-        vim.lsp.config('ts_ls', {
-            capabilities = capabilities,
-            cmd = { "typescript-language-server", "--stdio" },
-            filetypes = {
-                "javascript",
-                "javascriptreact",
-                "javascript.jsx",
-                "typescript",
-                "typescriptreact",
-                "typescript.tsx"
-            },
-            init_options = {
-                hostInfo = "neovim"
-            },
-            single_file_support = true,
-            settings = {
-                completions = {
-                    completeFunctionCalls = true
-                }
-            }
-        })
+        vim.lsp.enable('lua_ls')
 
-        vim.lsp.config('gopls', {
-            cmd = { "gopls", "serve" },
-            capabilities = capabilities,
-            settings = {
-                gopls = {
-                    gofumpt = true,
-                    codelenses = {
-                        gc_details = false,
-                        generate = true,
-                        regenerate_cgo = true,
-                        run_govulncheck = true,
-                        test = true,
-                        tidy = true,
-                        upgrade_dependency = true,
-                        vendor = true,
-                    },
-                    hints = {
-                        assignVariableTypes = true,
-                        compositeLiteralFields = true,
-                        compositeLiteralTypes = true,
-                        constantValues = true,
-                        functionTypeParameters = true,
-                        parameterNames = true,
-                        rangeVariableTypes = true,
-                    },
-                    analyses = {
-                        -- fieldalignment = true,
-                        nilness = true,
-                        unusedparams = true,
-                        unusedwrite = true,
-                        useany = true,
-                    },
-                    usePlaceholders = true,
-                    completeUnimported = true,
-                    staticcheck = true,
-                    directoryFilters = { "-.git", "-.vscode", "-.idea", "-.vscode-test", "-node_modules" },
-                    semanticTokens = true,
-                },
-            },
-        })
-
-        vim.lsp.enable({ 'lua_ls', 'ts_ls', 'gopls', 'biome' })
-
-        -- This is what the `opts = { inlay_hints = … }` that lspconfig never
-        -- read was trying to say: the hints configured for gopls and lua_ls
-        -- above are not rendered unless something enables them per buffer.
         vim.api.nvim_create_autocmd('LspAttach', {
             callback = function(args)
                 local client = vim.lsp.get_client_by_id(args.data.client_id)
